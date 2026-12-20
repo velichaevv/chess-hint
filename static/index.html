@@ -18,8 +18,7 @@
   html { height: 100%; }
   body {
     min-height: 100vh; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    color: var(--text); background: var(--bg-0); position: relative; overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
+    color: var(--text); background: var(--bg-0); position: relative; overflow-x: hidden; -webkit-font-smoothing: antialiased;
   }
   body::before {
     content: ''; position: fixed; inset: 0; z-index: 0;
@@ -28,16 +27,6 @@
       radial-gradient(ellipse 70% 50% at 100% 30%, rgba(6,182,212,0.12), transparent 60%),
       radial-gradient(ellipse 60% 50% at 50% 100%, rgba(139,92,246,0.10), transparent 60%),
       linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
-    pointer-events: none;
-  }
-  body::after {
-    content: ''; position: fixed; inset: 0; z-index: 0;
-    background-image:
-      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-    background-size: 40px 40px;
-    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
-    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
     pointer-events: none;
   }
   .app {
@@ -56,8 +45,7 @@
   .brand-text p { font-size: 11px; color: var(--text-dim); margin-top: 1px; }
   .elo-badge {
     font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 100px;
-    background: rgba(34,197,94,0.12); color: var(--green);
-    border: 1px solid rgba(34,197,94,0.25);
+    background: rgba(34,197,94,0.12); color: var(--green); border: 1px solid rgba(34,197,94,0.25);
   }
   .board-shell {
     position: relative; padding: 10px; border-radius: 20px;
@@ -81,78 +69,59 @@
   .sq.dark  { background: var(--sq-dark); }
   .sq.light:hover { background: var(--sq-light-2); }
   .sq.dark:hover  { background: var(--sq-dark-2); }
-  .sq .piece {
-    position: relative; z-index: 2; display: inline-block;
-    transition: transform 0.15s ease;
-    pointer-events: none; line-height: 1;
-  }
+  .sq .piece { position: relative; z-index: 2; display: inline-block; transition: transform 0.15s ease; pointer-events: none; line-height: 1; }
   .sq.white .piece { color: #ffffff; text-shadow: 0 1px 0 #b8b8b8, 0 2px 0 #999, 0 3px 0 #7a7a7a, 0 4px 6px rgba(0,0,0,0.5); }
   .sq.black .piece { color: #1c1c22; text-shadow: 0 1px 0 #4a4a52, 0 2px 0 #2e2e34, 0 4px 6px rgba(0,0,0,0.6); }
   .sq:active .piece { transform: scale(0.92); }
-  .sq .cf, .sq .cr {
-    position: absolute; font-size: 9px; font-weight: 800; opacity: 0.55;
-    pointer-events: none; z-index: 1;
-  }
+  .sq .cf, .sq .cr { position: absolute; font-size: 9px; font-weight: 800; opacity: 0.55; pointer-events: none; z-index: 1; }
   .sq .cf { bottom: 3px; right: 4px; }
   .sq .cr { top: 3px; left: 4px; }
   .sq.light .cf, .sq.light .cr { color: var(--sq-dark); }
   .sq.dark  .cf, .sq.dark  .cr { color: var(--sq-light); }
-  .sq.last-from::before, .sq.last-to::before {
-    content: ''; position: absolute; inset: 0; background: rgba(250,204,21,0.25); z-index: 1; pointer-events: none;
-  }
-  .sq.selected::before {
-    content: ''; position: absolute; inset: 0; background: rgba(139,92,246,0.5);
-    box-shadow: inset 0 0 0 3px var(--accent); z-index: 1; pointer-events: none;
-  }
+  .sq.last-from::before, .sq.last-to::before { content: ''; position: absolute; inset: 0; background: rgba(250,204,21,0.25); z-index: 1; pointer-events: none; }
+  .sq.selected::before { content: ''; position: absolute; inset: 0; background: rgba(139,92,246,0.5); box-shadow: inset 0 0 0 3px var(--accent); z-index: 1; pointer-events: none; }
   .sq.legal::after {
     content: ''; position: absolute; width: 28%; height: 28%; border-radius: 50%;
     background: rgba(139,92,246,0.7); box-shadow: 0 0 12px var(--accent-glow);
     z-index: 3; pointer-events: none; animation: pulseDot 1.6s ease-in-out infinite;
   }
   @keyframes pulseDot { 0%,100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.15); opacity: 1; } }
-  .sq.legal-capture::after {
-    content: ''; position: absolute; inset: 8%; border-radius: 50%;
-    border: 3.5px solid rgba(139,92,246,0.85); box-shadow: 0 0 12px var(--accent-glow);
-    z-index: 3; pointer-events: none;
+  .sq.legal-capture::after { content: ''; position: absolute; inset: 8%; border-radius: 50%; border: 3.5px solid rgba(139,92,246,0.85); box-shadow: 0 0 12px var(--accent-glow); z-index: 3; pointer-events: none; }
+  .sq.hint-from::before { content: ''; position: absolute; inset: 0; background: rgba(6,182,212,0.35); box-shadow: inset 0 0 0 3px var(--accent-2), 0 0 20px rgba(6,182,212,0.6); z-index: 2; pointer-events: none; }
+  .sq.hint-to::before { content: ''; position: absolute; inset: 0; background: rgba(34,197,94,0.35); box-shadow: inset 0 0 0 3px var(--green), 0 0 20px var(--green-glow); z-index: 2; pointer-events: none; }
+  /* Значок оценки хода на доске */
+  .sq .badge {
+    position: absolute; top: 2px; right: 2px; z-index: 5;
+    font-size: 14px; font-weight: 900; line-height: 1;
+    padding: 3px 6px; border-radius: 6px;
+    background: rgba(0,0,0,0.75); color: #fff;
+    pointer-events: none;
   }
-  .sq.hint-from::before {
-    content: ''; position: absolute; inset: 0; background: rgba(6,182,212,0.35);
-    box-shadow: inset 0 0 0 3px var(--accent-2), 0 0 20px rgba(6,182,212,0.6);
-    z-index: 2; pointer-events: none;
-  }
-  .sq.hint-to::before {
-    content: ''; position: absolute; inset: 0; background: rgba(34,197,94,0.35);
-    box-shadow: inset 0 0 0 3px var(--green), 0 0 20px var(--green-glow);
-    z-index: 2; pointer-events: none;
-  }
+  .badge.brilliant { background: linear-gradient(135deg, #22d3ee, #3b82f6); color: #fff; }
+  .badge.excellent { background: linear-gradient(135deg, #4ade80, #16a34a); color: #052e16; }
+  .badge.good      { background: linear-gradient(135deg, #a3e635, #65a30d); color: #1a2e05; }
+  .badge.inaccuracy{ background: linear-gradient(135deg, #fbbf24, #d97706); color: #1c1917; }
+  .badge.mistake   { background: linear-gradient(135deg, #fb923c, #ea580c); color: #fff; }
+  .badge.blunder   { background: linear-gradient(135deg, #f87171, #dc2626); color: #fff; }
   .status {
     display: flex; align-items: center; justify-content: center; gap: 8px;
-    min-height: 40px; padding: 10px 14px; border-radius: 12px;
-    font-size: 13px; font-weight: 500; background: var(--surface);
-    border: 1px solid var(--border); color: var(--text-dim); transition: all 0.25s ease;
+    min-height: 40px; padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 500;
+    background: var(--surface); border: 1px solid var(--border); color: var(--text-dim); transition: all 0.25s ease;
   }
   .status.thinking { color: var(--amber); border-color: rgba(245,158,11,0.3); background: rgba(245,158,11,0.08); }
-  .status.thinking::before {
-    content: ''; width: 14px; height: 14px; border-radius: 50%;
-    border: 2px solid rgba(245,158,11,0.3); border-top-color: var(--amber);
-    animation: spin 0.8s linear infinite;
-  }
+  .status.thinking::before { content: ''; width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(245,158,11,0.3); border-top-color: var(--amber); animation: spin 0.8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .status.ok { color: var(--green); border-color: rgba(34,197,94,0.3); background: rgba(34,197,94,0.08); }
   .status.err { color: var(--red); border-color: rgba(239,68,68,0.3); background: rgba(239,68,68,0.08); }
   .actions { display: grid; grid-template-columns: 1.4fr 1fr 0.8fr; gap: 8px; }
   .btn {
-    padding: 13px 14px; font-size: 13px; font-weight: 700; border: none;
-    border-radius: 12px; cursor: pointer; transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    font-family: inherit; color: var(--text); white-space: nowrap;
+    padding: 13px 14px; font-size: 13px; font-weight: 700; border: none; border-radius: 12px; cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4,0,0.2,1); display: inline-flex; align-items: center; justify-content: center;
+    gap: 6px; font-family: inherit; color: var(--text); white-space: nowrap;
   }
   .btn:active { transform: scale(0.96); }
   .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--accent) 0%, #6d28d9 100%); color: #fff;
-    box-shadow: 0 8px 24px -6px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.15);
-  }
+  .btn-primary { background: linear-gradient(135deg, var(--accent) 0%, #6d28d9 100%); color: #fff; box-shadow: 0 8px 24px -6px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.15); }
   .btn-secondary { background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text); }
   .btn-danger { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.25); color: #fca5a5; }
   .result {
@@ -165,45 +134,27 @@
   @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
   .result-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .result-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
-  .result-eval {
-    font-size: 15px; font-weight: 800; padding: 4px 10px; border-radius: 8px;
-    background: rgba(6,182,212,0.15); color: var(--accent-2);
-    border: 1px solid rgba(6,182,212,0.3); font-variant-numeric: tabular-nums;
-  }
+  .result-eval { font-size: 15px; font-weight: 800; padding: 4px 10px; border-radius: 8px; background: rgba(6,182,212,0.15); color: var(--accent-2); border: 1px solid rgba(6,182,212,0.3); font-variant-numeric: tabular-nums; }
   .result-eval.positive { background: rgba(34,197,94,0.15); color: var(--green); border-color: rgba(34,197,94,0.3); }
   .result-eval.negative { background: rgba(239,68,68,0.15); color: var(--red); border-color: rgba(239,68,68,0.3); }
-  .result-move {
-    font-size: 28px; font-weight: 800; letter-spacing: -0.02em;
-    background: linear-gradient(135deg, #fff, #c4b5fd);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  }
+  .result-move { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; background: linear-gradient(135deg, #fff, #c4b5fd); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
   .result-move small { font-size: 14px; font-weight: 500; color: var(--text-dim); -webkit-text-fill-color: var(--text-dim); margin-left: 8px; }
-  .result-pv {
-    font-size: 12px; color: var(--text-dim); font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
-    line-height: 1.6; padding: 8px 10px; background: rgba(0,0,0,0.25); border-radius: 8px; word-break: break-word;
-  }
+  .result-pv { font-size: 12px; color: var(--text-dim); font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace; line-height: 1.6; padding: 8px 10px; background: rgba(0,0,0,0.25); border-radius: 8px; word-break: break-word; }
   .result-meta { font-size: 11px; color: var(--text-mute); display: flex; gap: 12px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
   .apply-btn {
     padding: 11px 16px; border-radius: 10px;
     background: linear-gradient(135deg, rgba(34,197,94,0.25), rgba(22,163,74,0.15));
-    border: 1px solid rgba(34,197,94,0.4); color: var(--green); font-weight: 700;
-    cursor: pointer; font-size: 13px; font-family: inherit;
-    display: flex; align-items: center; justify-content: center; gap: 6px;
+    border: 1px solid rgba(34,197,94,0.4); color: var(--green); font-weight: 700; cursor: pointer; font-size: 13px;
+    font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 6px;
   }
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; }
   .card-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-mute); margin-bottom: 10px; }
-  .history {
-    font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace; font-size: 13px;
-    line-height: 1.9; max-height: 130px; overflow-y: auto; color: var(--text);
-  }
+  .history { font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace; font-size: 13px; line-height: 1.9; max-height: 130px; overflow-y: auto; color: var(--text); }
   .history .mv { display: inline-block; margin-right: 12px; white-space: nowrap; }
   .history .mv .n { color: var(--accent); font-weight: 700; margin-right: 4px; }
   .history .empty { color: var(--text-mute); font-style: italic; font-family: inherit; font-size: 12px; }
   details { cursor: pointer; }
-  details summary {
-    list-style: none; display: flex; align-items: center; justify-content: space-between;
-    font-size: 13px; font-weight: 700; color: var(--text); padding: 2px 0;
-  }
+  details summary { list-style: none; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--text); padding: 2px 0; }
   details summary::-webkit-details-marker { display: none; }
   details summary::after { content: '▾'; color: var(--text-dim); transition: transform 0.2s ease; font-size: 12px; }
   details[open] summary::after { transform: rotate(180deg); }
@@ -212,24 +163,13 @@
   .setting label { font-size: 12px; font-weight: 600; color: var(--text-dim); display: flex; justify-content: space-between; align-items: center; }
   .setting .val { color: var(--accent-2); font-weight: 800; font-size: 12px; font-variant-numeric: tabular-nums; }
   input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.1); outline: none; }
-  input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    cursor: pointer; box-shadow: 0 2px 8px var(--accent-glow);
-  }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); cursor: pointer; box-shadow: 0 2px 8px var(--accent-glow); }
   select { padding: 8px 12px; font-size: 13px; font-weight: 600; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); font-family: inherit; outline: none; }
-  .promo-overlay {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(12px);
-    display: flex; align-items: center; justify-content: center; z-index: 100;
-  }
+  .promo-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center; z-index: 100; }
   .promo-dialog { background: linear-gradient(145deg, #1a1a2e, #0f0f1a); border: 1px solid var(--border-strong); border-radius: 20px; padding: 24px; text-align: center; }
   .promo-dialog h3 { font-size: 14px; font-weight: 700; margin-bottom: 16px; }
   .promo-options { display: flex; gap: 8px; }
-  .promo-options button {
-    width: 56px; height: 56px; font-size: 32px; border-radius: 12px;
-    border: 1px solid var(--border-strong); background: var(--surface-2);
-    cursor: pointer; color: #fff; font-family: 'DejaVu Sans', sans-serif;
-  }
+  .promo-options button { width: 56px; height: 56px; font-size: 32px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface-2); cursor: pointer; color: #fff; font-family: 'DejaVu Sans', sans-serif; }
   @media (max-width: 380px) {
     .app { padding: 14px 10px 30px; gap: 12px; }
     .actions { grid-template-columns: 1fr 1fr; }
@@ -315,7 +255,6 @@
    ========================================================= */
 const FILES = 'abcdefgh';
 
-// Правила ходов
 function initBoard() {
   const b = Array.from({length: 8}, () => Array(8).fill(null));
   const back = ['r','n','b','q','k','b','n','r'];
@@ -349,7 +288,7 @@ class Chess {
     c.halfmove = this.halfmove;
     c.fullmove = this.fullmove;
     c.history = [...this.history];
-    c.historyState = this.historyState.map(s => s); // keep refs shallow
+    c.historyState = [];
     return c;
   }
   get(sq) {
@@ -361,7 +300,6 @@ class Chess {
     const f = FILES.indexOf(sq[0]); const r = 8 - parseInt(sq[1]);
     this.board[r][f] = piece;
   }
-  // Генерация псевдолегальных ходов для фигуры
   genMoves(from) {
     const f0 = FILES.indexOf(from[0]), r0 = 8 - parseInt(from[1]);
     const p = this.board[r0][f0];
@@ -373,27 +311,17 @@ class Chess {
       if (target && target.c === p.c) return false;
       const fromSq = FILES[f0] + (8 - r0);
       const toSq = FILES[toF] + (8 - toR);
-      moves.push({
-        from: fromSq, to: toSq,
-        piece: p.t, color: p.c,
-        captured: target ? target.t : null,
-        promotion: opts.promotion || null,
-        flags: opts.flags || ''
-      });
-      return !target; // можно продолжать, если пусто
+      moves.push({ from: fromSq, to: toSq, piece: p.t, color: p.c, captured: target ? target.t : null, promotion: opts.promotion || null, flags: opts.flags || '' });
+      return !target;
     };
     const dir = p.c === 'w' ? -1 : 1;
     if (p.t === 'p') {
-      // ход вперёд
       if (!this.board[r0 + dir]?.[f0]) {
         if ((p.c === 'w' && r0 === 1) || (p.c === 'b' && r0 === 6)) {
           for (const pr of ['q','r','b','n']) add(f0, r0 + dir, { promotion: pr });
         } else if ((p.c === 'w' && r0 + dir === 0) || (p.c === 'b' && r0 + dir === 7)) {
           for (const pr of ['q','r','b','n']) add(f0, r0 + dir, { promotion: pr });
-        } else {
-          add(f0, r0 + dir);
-        }
-        // двойной ход
+        } else { add(f0, r0 + dir); }
         const startRow = p.c === 'w' ? 6 : 1;
         if (r0 === startRow && !this.board[r0 + 2*dir]?.[f0]) {
           const toSq = FILES[f0] + (8 - (r0 + 2*dir));
@@ -401,7 +329,6 @@ class Chess {
           moves.push({ from: fromSq, to: toSq, piece: 'p', color: p.c, captured: null, promotion: null, flags: 'b' });
         }
       }
-      // взятия
       for (const df of [-1, 1]) {
         const tf = f0 + df, tr = r0 + dir;
         if (tf < 0 || tf > 7 || tr < 0 || tr > 7) continue;
@@ -409,11 +336,8 @@ class Chess {
         if (target && target.c !== p.c) {
           if ((p.c === 'w' && tr === 0) || (p.c === 'b' && tr === 7)) {
             for (const pr of ['q','r','b','n']) add(tf, tr, { promotion: pr });
-          } else {
-            add(tf, tr);
-          }
+          } else { add(tf, tr); }
         }
-        // взятие на проходе
         if (this.ep && this.ep.f === tf && this.ep.r === tr) {
           const fromSq = FILES[f0] + (8 - r0);
           const toSq = FILES[tf] + (8 - tr);
@@ -421,53 +345,39 @@ class Chess {
         }
       }
     } else if (p.t === 'n') {
-      const jumps = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
-      for (const [df, dr] of jumps) add(f0 + df, r0 + dr);
+      for (const [df, dr] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) add(f0 + df, r0 + dr);
     } else if (p.t === 'b' || p.t === 'r' || p.t === 'q') {
       const dirs = [];
       if (p.t === 'b' || p.t === 'q') dirs.push([-1,-1],[-1,1],[1,-1],[1,1]);
       if (p.t === 'r' || p.t === 'q') dirs.push([-1,0],[1,0],[0,-1],[0,1]);
       for (const [df, dr] of dirs) {
         let f = f0 + df, r = r0 + dr;
-        while (f >= 0 && f < 8 && r >= 0 && r < 8) {
-          if (!add(f, r)) break;
-          f += df; r += dr;
-        }
+        while (f >= 0 && f < 8 && r >= 0 && r < 8) { if (!add(f, r)) break; f += df; r += dr; }
       }
     } else if (p.t === 'k') {
       for (const [df, dr] of [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]]) add(f0 + df, r0 + dr);
-      // рокировка
       const homeRow = p.c === 'w' ? 7 : 0;
       if (r0 === homeRow && f0 === 4 && !this.inCheck(p.c)) {
         const kSide = p.c === 'w' ? this.castling.wK : this.castling.bK;
         const qSide = p.c === 'w' ? this.castling.wQ : this.castling.bQ;
         if (kSide && !this.board[homeRow][5] && !this.board[homeRow][6] && !this.attacked(homeRow, 5, p.c) && !this.attacked(homeRow, 6, p.c)) {
-          const fromSq = FILES[4] + (8 - homeRow);
-          const toSq = FILES[6] + (8 - homeRow);
-          moves.push({ from: fromSq, to: toSq, piece: 'k', color: p.c, captured: null, promotion: null, flags: 'k' });
+          moves.push({ from: FILES[4]+(8-homeRow), to: FILES[6]+(8-homeRow), piece: 'k', color: p.c, captured: null, promotion: null, flags: 'k' });
         }
         if (qSide && !this.board[homeRow][3] && !this.board[homeRow][2] && !this.board[homeRow][1] && !this.attacked(homeRow, 3, p.c) && !this.attacked(homeRow, 2, p.c)) {
-          const fromSq = FILES[4] + (8 - homeRow);
-          const toSq = FILES[2] + (8 - homeRow);
-          moves.push({ from: fromSq, to: toSq, piece: 'k', color: p.c, captured: null, promotion: null, flags: 'q' });
+          moves.push({ from: FILES[4]+(8-homeRow), to: FILES[2]+(8-homeRow), piece: 'k', color: p.c, captured: null, promotion: null, flags: 'q' });
         }
       }
     }
     return moves;
   }
   attacked(r, c, byColor) {
-    // проверяем, атакована ли клетка (r,c) фигурой цвета byColor
     for (let rr = 0; rr < 8; rr++) for (let cc = 0; cc < 8; cc++) {
       const p = this.board[rr][cc];
       if (!p || p.c !== byColor) continue;
-      if (p.t === 'p') {
-        const dir = byColor === 'w' ? -1 : 1;
-        if (rr + dir === r && Math.abs(cc - c) === 1) return true;
-      } else if (p.t === 'n') {
-        if ((Math.abs(rr-r)===2 && Math.abs(cc-c)===1) || (Math.abs(rr-r)===1 && Math.abs(cc-c)===2)) return true;
-      } else if (p.t === 'k') {
-        if (Math.abs(rr-r) <= 1 && Math.abs(cc-c) <= 1) return true;
-      } else if (p.t === 'b' || p.t === 'r' || p.t === 'q') {
+      if (p.t === 'p') { const dir = byColor === 'w' ? -1 : 1; if (rr + dir === r && Math.abs(cc - c) === 1) return true; }
+      else if (p.t === 'n') { if ((Math.abs(rr-r)===2 && Math.abs(cc-c)===1) || (Math.abs(rr-r)===1 && Math.abs(cc-c)===2)) return true; }
+      else if (p.t === 'k') { if (Math.abs(rr-r) <= 1 && Math.abs(cc-c) <= 1) return true; }
+      else if (p.t === 'b' || p.t === 'r' || p.t === 'q') {
         const dirs = [];
         if (p.t === 'b' || p.t === 'q') dirs.push([-1,-1],[-1,1],[1,-1],[1,1]);
         if (p.t === 'r' || p.t === 'q') dirs.push([-1,0],[1,0],[0,-1],[0,1]);
@@ -493,94 +403,47 @@ class Chess {
     return this.attacked(kr, kc, color === 'w' ? 'b' : 'w');
   }
   makeMove(move) {
-    // move: {from, to, promotion?}
     const fromF = FILES.indexOf(move.from[0]), fromR = 8 - parseInt(move.from[1]);
     const toF = FILES.indexOf(move.to[0]), toR = 8 - parseInt(move.to[1]);
     const p = this.board[fromR][fromF];
     if (!p) throw new Error('No piece');
-    // Проверка легальности через симуляцию
-    const save = {
-      board: this.board.map(r => r.map(x => x ? {...x} : null)),
-      turn: this.turn,
-      castling: {...this.castling},
-      ep: this.ep ? {...this.ep} : null,
-      halfmove: this.halfmove,
-      fullmove: this.fullmove
-    };
+    const save = { board: this.board.map(r => r.map(x => x ? {...x} : null)), turn: this.turn, castling: {...this.castling}, ep: this.ep ? {...this.ep} : null, halfmove: this.halfmove, fullmove: this.fullmove };
     const isEnPassant = p.t === 'p' && this.ep && toF === this.ep.f && toR === this.ep.r;
     const target = this.board[toR][toF];
-    // Взятие
     if (target && target.c === p.c) { this.restore(save); throw new Error('Illegal capture'); }
-    if (isEnPassant) {
-      const capRow = p.c === 'w' ? toR + 1 : toR - 1;
-      this.board[capRow][toF] = null;
-    }
-    // Обновление halfmove/fullmove
+    if (isEnPassant) { const capRow = p.c === 'w' ? toR + 1 : toR - 1; this.board[capRow][toF] = null; }
     if (p.t === 'p' || target) this.halfmove = 0; else this.halfmove++;
     if (this.turn === 'b') this.fullmove++;
-    // Перемещение
     this.board[fromR][fromF] = null;
     let placed = p;
-    if (p.t === 'p' && (toR === 0 || toR === 7)) {
-      placed = { t: move.promotion || 'q', c: p.c };
-    }
+    if (p.t === 'p' && (toR === 0 || toR === 7)) placed = { t: move.promotion || 'q', c: p.c };
     this.board[toR][toF] = placed;
-    // Рокировка
     if (p.t === 'k' && Math.abs(toF - fromF) === 2) {
       const homeRow = p.c === 'w' ? 7 : 0;
-      if (toF === 6) {
-        this.board[homeRow][5] = this.board[homeRow][7];
-        this.board[homeRow][7] = null;
-      } else if (toF === 2) {
-        this.board[homeRow][3] = this.board[homeRow][0];
-        this.board[homeRow][0] = null;
-      }
+      if (toF === 6) { this.board[homeRow][5] = this.board[homeRow][7]; this.board[homeRow][7] = null; }
+      else if (toF === 2) { this.board[homeRow][3] = this.board[homeRow][0]; this.board[homeRow][0] = null; }
     }
-    // Обновление castling rights
-    if (p.t === 'k') {
-      if (p.c === 'w') { this.castling.wK = false; this.castling.wQ = false; }
-      else { this.castling.bK = false; this.castling.bQ = false; }
-    }
+    if (p.t === 'k') { if (p.c === 'w') { this.castling.wK = false; this.castling.wQ = false; } else { this.castling.bK = false; this.castling.bQ = false; } }
     if (p.t === 'r') {
-      if (p.c === 'w') {
-        if (fromF === 0 && fromR === 7) this.castling.wQ = false;
-        if (fromF === 7 && fromR === 7) this.castling.wK = false;
-      } else {
-        if (fromF === 0 && fromR === 0) this.castling.bQ = false;
-        if (fromF === 7 && fromR === 0) this.castling.bK = false;
-      }
+      if (p.c === 'w') { if (fromF === 0 && fromR === 7) this.castling.wQ = false; if (fromF === 7 && fromR === 7) this.castling.wK = false; }
+      else { if (fromF === 0 && fromR === 0) this.castling.bQ = false; if (fromF === 7 && fromR === 0) this.castling.bK = false; }
     }
     if (toF === 0 && toR === 7) this.castling.wQ = false;
     if (toF === 7 && toR === 7) this.castling.wK = false;
     if (toF === 0 && toR === 0) this.castling.bQ = false;
     if (toF === 7 && toR === 0) this.castling.bK = false;
-
-    // En passant target
     this.ep = null;
-    if (p.t === 'p' && Math.abs(toR - fromR) === 2) {
-      this.ep = { f: fromF, r: (toR + fromR) / 2 };
-    }
-    // Смена стороны
+    if (p.t === 'p' && Math.abs(toR - fromR) === 2) this.ep = { f: fromF, r: (toR + fromR) / 2 };
     this.turn = this.turn === 'w' ? 'b' : 'w';
-    // Проверка шаха
-    const me = placed.c;
-    if (this.inCheck(me)) {
-      this.restore(save);
-      throw new Error('Leaves king in check');
-    }
+    if (this.inCheck(placed.c)) { this.restore(save); throw new Error('Leaves king in check'); }
     this.historyState.push(save);
-    // SAN
     const san = this.toSan(move, p, target, isEnPassant, save);
     this.history.push(san);
     return { san, from: move.from, to: move.to, piece: p.t, color: p.c, captured: target ? target.t : (isEnPassant ? 'p' : null) };
   }
   restore(save) {
-    this.board = save.board;
-    this.turn = save.turn;
-    this.castling = save.castling;
-    this.ep = save.ep;
-    this.halfmove = save.halfmove;
-    this.fullmove = save.fullmove;
+    this.board = save.board; this.turn = save.turn; this.castling = save.castling;
+    this.ep = save.ep; this.halfmove = save.halfmove; this.fullmove = save.fullmove;
   }
   toSan(move, piece, target, isEnPassant, save) {
     const fromF = FILES.indexOf(move.from[0]);
@@ -589,58 +452,41 @@ class Chess {
     let san = '';
     const pieceLetter = { p: '', n: 'N', b: 'B', r: 'R', q: 'Q', k: 'K' }[piece.t];
     san += pieceLetter;
-    // disambiguation
     if (piece.t !== 'p') {
       let ambiguous = false;
       for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
         if (r === 8 - parseInt(move.from[1]) && c === fromF) continue;
         const p = this.board[r][c];
         if (!p || p.c !== piece.c || p.t !== piece.t) continue;
-        const sq = FILES[c] + (8 - r);
-        const moves = this._genMovesForSan(sq);
+        const moves = this._genMovesForSan(FILES[c] + (8 - r));
         if (moves.some(m => m.to === move.to)) ambiguous = true;
       }
       if (ambiguous) {
         san += move.from[0];
-        const sameFile = false; // упрощение
-        if (!sameFile) {
-          // проверим по рангу
-          const rank = move.from[1];
-          // если есть другая фигура на той же файле — нужно указать ранг
-          let needRank = false;
-          for (let r = 0; r < 8; r++) {
-            if (r === 8 - parseInt(move.from[1])) continue;
-            const p = this.board[r][fromF];
-            if (!p || p.c !== piece.c || p.t !== piece.t) continue;
-            const sq = FILES[fromF] + (8 - r);
-            const moves = this._genMovesForSan(sq);
-            if (moves.some(m => m.to === move.to)) needRank = true;
-          }
-          if (needRank) san += move.from[1];
+        let needRank = false;
+        for (let r = 0; r < 8; r++) {
+          if (r === 8 - parseInt(move.from[1])) continue;
+          const p = this.board[r][fromF];
+          if (!p || p.c !== piece.c || p.t !== piece.t) continue;
+          const moves = this._genMovesForSan(FILES[fromF] + (8 - r));
+          if (moves.some(m => m.to === move.to)) needRank = true;
         }
+        if (needRank) san += move.from[1];
       }
     }
     if (target) san += 'x';
     else if (piece.t === 'p' && isEnPassant) san += 'x';
-    // для пешки при взятии — файл
     if (piece.t === 'p' && (target || isEnPassant)) san = move.from[0] + 'x';
     san += move.to;
     if (move.promotion) san += '=' + move.promotion.toUpperCase();
-    // шах/мат
-    if (this.inCheck(this.turn)) {
-      san += '+';
-    }
+    if (this.inCheck(this.turn)) san += '+';
     return san;
   }
   _genMovesForSan(sq) {
-    // Возвращает псевдо-легальные ходы для фигуры на sq (для дизамбигуации)
     const c = this.clone();
     return c.genMoves(sq).filter(m => {
-      try {
-        const c2 = c.clone();
-        c2.makeMove({ from: m.from, to: m.to, promotion: m.promotion });
-        return true;
-      } catch { return false; }
+      try { const c2 = c.clone(); c2.makeMove({ from: m.from, to: m.to, promotion: m.promotion }); return true; }
+      catch { return false; }
     });
   }
   isGameOver() {
@@ -660,10 +506,7 @@ class Chess {
       for (let c = 0; c < 8; c++) {
         const p = this.board[r][c];
         if (!p) empty++;
-        else {
-          if (empty) { s += empty; empty = 0; }
-          s += (p.c === 'w' ? p.t.toUpperCase() : p.t.toLowerCase());
-        }
+        else { if (empty) { s += empty; empty = 0; } s += (p.c === 'w' ? p.t.toUpperCase() : p.t.toLowerCase()); }
       }
       if (empty) s += empty;
       rankStrs.push(s);
@@ -683,10 +526,7 @@ class Chess {
 /* =========================================================
    UI
    ========================================================= */
-const PIECE = {
-  K: '♔', Q: '♕', R: '♖', B: '♗', N: '♘', P: '♙',
-  k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟'
-};
+const PIECE = { K:'♔', Q:'♕', R:'♖', B:'♗', N:'♘', P:'♙', k:'♚', q:'♛', r:'♜', b:'♝', n:'♞', p:'♟' };
 
 let game = new Chess();
 let history = [];
@@ -694,7 +534,22 @@ let selectedSq = null;
 let legalMoves = [];
 let lastMove = null;
 let lastHint = null;
+let lastBadge = null; // { sq, cls, symbol }
 let side = 'white';
+
+/* Классификация хода */
+function classifyMove(eval_cp, eval_mate, moveNum) {
+  if (eval_mate !== null && eval_mate !== undefined) {
+    return { cls: 'brilliant', symbol: '!!', text: 'Бриллиант' };
+  }
+  if (eval_cp === null || eval_cp === undefined) return { cls: 'good', symbol: '✓', text: 'Хороший' };
+  if (eval_cp >= 300) return { cls: 'excellent', symbol: '!', text: 'Отличный' };
+  if (eval_cp >= 50)  return { cls: 'good',      symbol: '✓', text: 'Хороший' };
+  if (eval_cp >= -50) return { cls: 'good',      symbol: '✓', text: 'Хороший' };
+  if (eval_cp >= -150) return { cls: 'inaccuracy', symbol: '?!', text: 'Неточность' };
+  if (eval_cp >= -300) return { cls: 'mistake',   symbol: '?', text: 'Ошибка' };
+  return { cls: 'blunder', symbol: '??', text: 'Зевок' };
+}
 
 function renderBoard() {
   const el = document.getElementById('board');
@@ -705,9 +560,7 @@ function renderBoard() {
       const row = flipped ? 7 - vr : vr;
       const col = flipped ? 7 - vc : vc;
       const p = game.board[row][col];
-      const file = FILES[col];
-      const rank = 8 - row;
-      const sq = file + rank;
+      const file = FILES[col]; const rank = 8 - row; const sq = file + rank;
       const isLight = (row + col) % 2 === 0;
       const d = document.createElement('div');
       d.className = 'sq ' + (isLight ? 'light' : 'dark');
@@ -722,18 +575,16 @@ function renderBoard() {
       }
       if (vc === 0) { const r = document.createElement('span'); r.className = 'cr'; r.textContent = rank; d.appendChild(r); }
       if (vr === 7) { const f = document.createElement('span'); f.className = 'cf'; f.textContent = file; d.appendChild(f); }
-      if (lastMove) {
-        if (lastMove.from === sq) d.classList.add('last-from');
-        if (lastMove.to === sq) d.classList.add('last-to');
-      }
-      if (lastHint) {
-        if (lastHint.from === sq) d.classList.add('hint-from');
-        if (lastHint.to === sq) d.classList.add('hint-to');
-      }
+      if (lastMove) { if (lastMove.from === sq) d.classList.add('last-from'); if (lastMove.to === sq) d.classList.add('last-to'); }
+      if (lastHint) { if (lastHint.from === sq) d.classList.add('hint-from'); if (lastHint.to === sq) d.classList.add('hint-to'); }
       if (selectedSq === sq) d.classList.add('selected');
-      if (selectedSq) {
-        const mv = legalMoves.find(m => m.to === sq);
-        if (mv) d.classList.add(mv.captured ? 'legal-capture' : 'legal');
+      if (selectedSq) { const mv = legalMoves.find(m => m.to === sq); if (mv) d.classList.add(mv.captured ? 'legal-capture' : 'legal'); }
+      // Бейдж на клетке-цели
+      if (lastBadge && lastBadge.sq === sq) {
+        const b = document.createElement('span');
+        b.className = 'badge ' + lastBadge.cls;
+        b.textContent = lastBadge.symbol;
+        d.appendChild(b);
       }
       d.addEventListener('click', () => onSquareClick(sq));
       el.appendChild(d);
@@ -759,12 +610,7 @@ function setStatus(msg, cls = '') {
 
 function onSquareClick(sq) {
   const p = game.get(sq);
-  if (p && p.c === game.turn) {
-    selectedSq = sq;
-    legalMoves = game._genMovesForSan(sq);
-    renderBoard();
-    return;
-  }
+  if (p && p.c === game.turn) { selectedSq = sq; legalMoves = game._genMovesForSan(sq); renderBoard(); return; }
   if (selectedSq) {
     const mv = legalMoves.find(m => m.to === sq);
     if (mv) {
@@ -824,6 +670,8 @@ async function requestBestMove() {
     showResult(data);
     if (data.best_move_uci && data.best_move_uci.length >= 4) {
       lastHint = { from: data.best_move_uci.slice(0,2), to: data.best_move_uci.slice(2,4) };
+      const info = classifyMove(data.eval_cp, data.eval_mate);
+      lastBadge = { sq: lastHint.to, cls: info.cls, symbol: info.symbol };
       renderBoard();
     }
     setStatus('✅ ' + data.best_move_san, 'ok');
@@ -834,6 +682,7 @@ async function requestBestMove() {
 
 function showResult(d) {
   document.getElementById('result').classList.add('show');
+  const info = classifyMove(d.eval_cp, d.eval_mate);
   document.getElementById('resMove').innerHTML = `${d.best_move_san}<small>${d.best_move_uci}</small>`;
   const ev = document.getElementById('resEval');
   if (d.eval_mate !== null && d.eval_mate !== undefined) {
@@ -844,14 +693,19 @@ function showResult(d) {
     ev.textContent = (v > 0 ? '+' : '') + v.toFixed(2);
     ev.className = 'result-eval ' + (v > 0 ? 'positive' : v < 0 ? 'negative' : '');
   } else { ev.textContent = '—'; ev.className = 'result-eval'; }
+  // Добавим текст классификации в meta
   document.getElementById('resPv').textContent = (d.pv || []).join(' ') || '—';
   const meta = [`глубина ${d.depth}`];
   if (d.nodes) meta.push(`${d.nodes.toLocaleString()} узлов`);
   if (d.time_ms) meta.push(`${d.time_ms} мс`);
+  meta.push(`${info.symbol} ${info.text}`);
   document.getElementById('resMeta').textContent = meta.join(' · ');
 }
 
-function clearResult() { document.getElementById('result').classList.remove('show'); }
+function clearResult() {
+  document.getElementById('result').classList.remove('show');
+  lastBadge = null;
+}
 
 document.getElementById('bestBtn').onclick = requestBestMove;
 document.getElementById('applyBestBtn').onclick = () => {
@@ -863,13 +717,13 @@ document.getElementById('undoBtn').onclick = () => {
   const save = game.historyState.pop();
   game.restore(save);
   history.pop();
-  lastMove = null; lastHint = null; selectedSq = null; legalMoves = [];
+  lastMove = null; lastHint = null; lastBadge = null; selectedSq = null; legalMoves = [];
   renderBoard(); renderHistory(); clearResult();
   setStatus('Ход отменён', '');
 };
 document.getElementById('resetBtn').onclick = () => {
   game = new Chess();
-  history = []; lastMove = null; lastHint = null; selectedSq = null; legalMoves = [];
+  history = []; lastMove = null; lastHint = null; lastBadge = null; selectedSq = null; legalMoves = [];
   renderBoard(); renderHistory(); clearResult();
   setStatus('Новая партия. Твой ход.', '');
 };
@@ -886,4 +740,3 @@ setStatus('Готово. Твой ход — тапни фигуру.', '');
 </script>
 </body>
 </html>
-
