@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: chess-hint
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: STOCKFISH_PATH
+        value: /usr/games/stockfish
+      - key: STOCKFISH_DEPTH
+        value: "20"
+      - key: STOCKFISH_MOVETIME_MS
+        value: "1500"
+      - key: STOCKFISH_THREADS
+        value: "1"
+      - key: STOCKFISH_HASH_MB
+        value: "128"
