@@ -5,67 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>ChessHint — твой лучший ход</title>
 <style>
-  /* ============ Reset ============ */
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
   :root {
-    --bg-0: #08080f;
-    --bg-1: #0f0f1a;
-    --bg-2: #151522;
-    --surface: rgba(255, 255, 255, 0.04);
-    --surface-2: rgba(255, 255, 255, 0.07);
-    --border: rgba(255, 255, 255, 0.08);
-    --border-strong: rgba(255, 255, 255, 0.14);
-    --text: #f5f5fa;
-    --text-dim: #8b8b9e;
-    --text-mute: #5a5a70;
-    --accent: #8b5cf6;
-    --accent-2: #06b6d4;
-    --accent-glow: rgba(139, 92, 246, 0.4);
-    --green: #22c55e;
-    --green-glow: rgba(34, 197, 94, 0.35);
-    --red: #ef4444;
-    --amber: #f59e0b;
-    --sq-light: #ead9ba;
-    --sq-dark: #7d5a3c;
-    --sq-light-2: #f5e6cc;
-    --sq-dark-2: #8a6442;
+    --bg-0: #08080f; --bg-1: #0f0f1a; --surface: rgba(255,255,255,0.04);
+    --surface-2: rgba(255,255,255,0.07); --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.14); --text: #f5f5fa; --text-dim: #8b8b9e;
+    --text-mute: #5a5a70; --accent: #8b5cf6; --accent-2: #06b6d4;
+    --accent-glow: rgba(139,92,246,0.4); --green: #22c55e; --green-glow: rgba(34,197,94,0.35);
+    --red: #ef4444; --amber: #f59e0b; --sq-light: #ead9ba; --sq-dark: #7d5a3c;
+    --sq-light-2: #f5e6cc; --sq-dark-2: #8a6442;
   }
-
   html { height: 100%; }
-
   body {
-    min-height: 100vh;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    color: var(--text);
-    background: var(--bg-0);
-    position: relative;
-    overflow-x: hidden;
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    min-height: 100vh; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--text); background: var(--bg-0); position: relative; overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
   }
-
-  /* Mesh-фон */
   body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 0;
+    content: ''; position: fixed; inset: 0; z-index: 0;
     background:
-      radial-gradient(ellipse 80% 60% at 20% 0%, rgba(139, 92, 246, 0.18), transparent 60%),
-      radial-gradient(ellipse 70% 50% at 100% 30%, rgba(6, 182, 212, 0.12), transparent 60%),
-      radial-gradient(ellipse 60% 50% at 50% 100%, rgba(139, 92, 246, 0.10), transparent 60%),
+      radial-gradient(ellipse 80% 60% at 20% 0%, rgba(139,92,246,0.18), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 100% 30%, rgba(6,182,212,0.12), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 50% 100%, rgba(139,92,246,0.10), transparent 60%),
       linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
     pointer-events: none;
   }
-
-  /* Тонкая сетка сверху */
   body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 0;
+    content: ''; position: fixed; inset: 0; z-index: 0;
     background-image:
       linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
       linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
@@ -74,610 +40,198 @@
     -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
     pointer-events: none;
   }
-
   .app {
-    position: relative;
-    z-index: 1;
-    max-width: 520px;
-    margin: 0 auto;
-    padding: 20px 16px 40px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    min-height: 100vh;
+    position: relative; z-index: 1; max-width: 520px; margin: 0 auto;
+    padding: 20px 16px 40px; display: flex; flex-direction: column; gap: 14px; min-height: 100vh;
   }
-
-  /* ============ Header ============ */
-  .header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 4px 4px 8px;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  .header { display: flex; align-items: center; justify-content: space-between; padding: 4px 4px 8px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
   .brand-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
+    width: 36px; height: 36px; border-radius: 10px;
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    box-shadow: 0 6px 20px var(--accent-glow);
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+    box-shadow: 0 6px 20px var(--accent-glow); color: #fff;
   }
-  .brand-text h1 {
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-  .brand-text p {
-    font-size: 11px;
-    color: var(--text-dim);
-    margin-top: 1px;
-    letter-spacing: 0.02em;
-  }
+  .brand-text h1 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+  .brand-text p { font-size: 11px; color: var(--text-dim); margin-top: 1px; }
   .elo-badge {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 5px 10px;
-    border-radius: 100px;
-    background: rgba(34, 197, 94, 0.12);
-    color: var(--green);
-    border: 1px solid rgba(34, 197, 94, 0.25);
-    letter-spacing: 0.02em;
+    font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 100px;
+    background: rgba(34,197,94,0.12); color: var(--green);
+    border: 1px solid rgba(34,197,94,0.25);
   }
-
-  /* ============ Board ============ */
   .board-shell {
-    position: relative;
-    padding: 10px;
-    border-radius: 20px;
+    position: relative; padding: 10px; border-radius: 20px;
     background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
     border: 1px solid var(--border);
-    box-shadow:
-      0 20px 60px -20px rgba(0, 0, 0, 0.8),
-      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    box-shadow: 0 20px 60px -20px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.06);
   }
   .board {
-    display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    grid-template-rows: repeat(8, 1fr);
-    aspect-ratio: 1 / 1;
-    width: 100%;
-    border-radius: 12px;
-    overflow: hidden;
-    user-select: none;
-    touch-action: manipulation;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr);
+    aspect-ratio: 1 / 1; width: 100%; border-radius: 12px; overflow: hidden;
+    user-select: none; touch-action: manipulation; box-shadow: 0 8px 24px rgba(0,0,0,0.5);
   }
-
   .sq {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: clamp(24px, 8.5vw, 46px);
-    line-height: 1;
-    cursor: pointer;
-    position: relative;
-    transition: background 0.15s ease;
-    font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'Apple Color Emoji', sans-serif;
-    -webkit-user-select: none;
-    user-select: none;
+    display: flex; align-items: center; justify-content: center;
+    font-size: clamp(22px, 8vw, 42px); line-height: 1; cursor: pointer;
+    position: relative; transition: background 0.15s ease;
+    font-family: 'DejaVu Sans', 'Noto Sans Symbols 2', 'Segoe UI Symbol', 'Arial Unicode MS', sans-serif;
+    font-weight: 700;
   }
-
   .sq.light { background: var(--sq-light); }
   .sq.dark  { background: var(--sq-dark); }
   .sq.light:hover { background: var(--sq-light-2); }
   .sq.dark:hover  { background: var(--sq-dark-2); }
-
-  /* Фигуры */
   .sq .piece {
-    position: relative;
-    z-index: 2;
-    display: inline-block;
-    transition: transform 0.15s ease, filter 0.15s ease;
-    pointer-events: none;
+    position: relative; z-index: 2; display: inline-block;
+    transition: transform 0.15s ease;
+    pointer-events: none; line-height: 1;
   }
-  .sq.white .piece {
-    color: #ffffff;
-    text-shadow:
-      0 1px 0 #b8b8b8,
-      0 2px 0 #999,
-      0 3px 0 #7a7a7a,
-      0 4px 6px rgba(0, 0, 0, 0.5);
-    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
-  }
-  .sq.black .piece {
-    color: #1c1c22;
-    text-shadow:
-      0 1px 0 #4a4a52,
-      0 2px 0 #2e2e34,
-      0 4px 6px rgba(0, 0, 0, 0.6);
-    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
-  }
+  .sq.white .piece { color: #ffffff; text-shadow: 0 1px 0 #b8b8b8, 0 2px 0 #999, 0 3px 0 #7a7a7a, 0 4px 6px rgba(0,0,0,0.5); }
+  .sq.black .piece { color: #1c1c22; text-shadow: 0 1px 0 #4a4a52, 0 2px 0 #2e2e34, 0 4px 6px rgba(0,0,0,0.6); }
   .sq:active .piece { transform: scale(0.92); }
-
-  /* Координаты */
   .sq .cf, .sq .cr {
-    position: absolute;
-    font-size: 9px;
-    font-weight: 800;
-    opacity: 0.55;
-    pointer-events: none;
-    letter-spacing: 0.02em;
-    z-index: 1;
+    position: absolute; font-size: 9px; font-weight: 800; opacity: 0.55;
+    pointer-events: none; z-index: 1;
   }
   .sq .cf { bottom: 3px; right: 4px; }
   .sq .cr { top: 3px; left: 4px; }
   .sq.light .cf, .sq.light .cr { color: var(--sq-dark); }
   .sq.dark  .cf, .sq.dark  .cr { color: var(--sq-light); }
-
-  /* Подсветка последнего хода */
-  .sq.last-from::before,
-  .sq.last-to::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: rgba(250, 204, 21, 0.25);
-    z-index: 1;
-    pointer-events: none;
+  .sq.last-from::before, .sq.last-to::before {
+    content: ''; position: absolute; inset: 0; background: rgba(250,204,21,0.25); z-index: 1; pointer-events: none;
   }
-
-  /* Выбранная клетка */
   .sq.selected::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: rgba(139, 92, 246, 0.5);
-    box-shadow: inset 0 0 0 3px var(--accent);
-    z-index: 1;
-    pointer-events: none;
+    content: ''; position: absolute; inset: 0; background: rgba(139,92,246,0.5);
+    box-shadow: inset 0 0 0 3px var(--accent); z-index: 1; pointer-events: none;
   }
-
-  /* Легальные ходы */
   .sq.legal::after {
-    content: '';
-    position: absolute;
-    width: 28%;
-    height: 28%;
-    border-radius: 50%;
-    background: rgba(139, 92, 246, 0.7);
-    box-shadow: 0 0 12px var(--accent-glow);
-    z-index: 3;
-    pointer-events: none;
-    animation: pulseDot 1.6s ease-in-out infinite;
+    content: ''; position: absolute; width: 28%; height: 28%; border-radius: 50%;
+    background: rgba(139,92,246,0.7); box-shadow: 0 0 12px var(--accent-glow);
+    z-index: 3; pointer-events: none; animation: pulseDot 1.6s ease-in-out infinite;
   }
-  @keyframes pulseDot {
-    0%, 100% { transform: scale(1); opacity: 0.85; }
-    50% { transform: scale(1.15); opacity: 1; }
-  }
+  @keyframes pulseDot { 0%,100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.15); opacity: 1; } }
   .sq.legal-capture::after {
-    content: '';
-    position: absolute;
-    inset: 8%;
-    border-radius: 50%;
-    border: 3.5px solid rgba(139, 92, 246, 0.85);
-    box-shadow: 0 0 12px var(--accent-glow), inset 0 0 8px rgba(139, 92, 246, 0.4);
-    z-index: 3;
-    pointer-events: none;
+    content: ''; position: absolute; inset: 8%; border-radius: 50%;
+    border: 3.5px solid rgba(139,92,246,0.85); box-shadow: 0 0 12px var(--accent-glow);
+    z-index: 3; pointer-events: none;
   }
-
-  /* Подсказка ИИ */
   .sq.hint-from::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: rgba(6, 182, 212, 0.35);
-    box-shadow: inset 0 0 0 3px var(--accent-2), 0 0 20px rgba(6, 182, 212, 0.6);
-    z-index: 2;
-    pointer-events: none;
-    animation: glowCyan 1.8s ease-in-out infinite;
+    content: ''; position: absolute; inset: 0; background: rgba(6,182,212,0.35);
+    box-shadow: inset 0 0 0 3px var(--accent-2), 0 0 20px rgba(6,182,212,0.6);
+    z-index: 2; pointer-events: none;
   }
   .sq.hint-to::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: rgba(34, 197, 94, 0.35);
+    content: ''; position: absolute; inset: 0; background: rgba(34,197,94,0.35);
     box-shadow: inset 0 0 0 3px var(--green), 0 0 20px var(--green-glow);
-    z-index: 2;
-    pointer-events: none;
-    animation: glowGreen 1.8s ease-in-out infinite;
+    z-index: 2; pointer-events: none;
   }
-  @keyframes glowCyan {
-    0%, 100% { opacity: 0.8; }
-    50% { opacity: 1; }
-  }
-  @keyframes glowGreen {
-    0%, 100% { opacity: 0.8; }
-    50% { opacity: 1; }
-  }
-
-  /* ============ Status ============ */
   .status {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 40px;
-    padding: 10px 14px;
-    border-radius: 12px;
-    font-size: 13px;
-    font-weight: 500;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text-dim);
-    transition: all 0.25s ease;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 40px; padding: 10px 14px; border-radius: 12px;
+    font-size: 13px; font-weight: 500; background: var(--surface);
+    border: 1px solid var(--border); color: var(--text-dim); transition: all 0.25s ease;
   }
-  .status.thinking {
-    color: var(--amber);
-    border-color: rgba(245, 158, 11, 0.3);
-    background: rgba(245, 158, 11, 0.08);
-  }
+  .status.thinking { color: var(--amber); border-color: rgba(245,158,11,0.3); background: rgba(245,158,11,0.08); }
   .status.thinking::before {
-    content: '';
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    border: 2px solid rgba(245, 158, 11, 0.3);
-    border-top-color: var(--amber);
+    content: ''; width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid rgba(245,158,11,0.3); border-top-color: var(--amber);
     animation: spin 0.8s linear infinite;
   }
   @keyframes spin { to { transform: rotate(360deg); } }
-  .status.ok { color: var(--green); border-color: rgba(34, 197, 94, 0.3); background: rgba(34, 197, 94, 0.08); }
-  .status.err { color: var(--red); border-color: rgba(239, 68, 68, 0.3); background: rgba(239, 68, 68, 0.08); }
-
-  /* ============ Кнопки ============ */
-  .actions {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr 0.8fr;
-    gap: 8px;
-  }
+  .status.ok { color: var(--green); border-color: rgba(34,197,94,0.3); background: rgba(34,197,94,0.08); }
+  .status.err { color: var(--red); border-color: rgba(239,68,68,0.3); background: rgba(239,68,68,0.08); }
+  .actions { display: grid; grid-template-columns: 1.4fr 1fr 0.8fr; gap: 8px; }
   .btn {
-    padding: 13px 14px;
-    font-size: 13px;
-    font-weight: 700;
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    font-family: inherit;
-    color: var(--text);
-    white-space: nowrap;
-    letter-spacing: 0.01em;
-    -webkit-user-select: none;
-    user-select: none;
+    padding: 13px 14px; font-size: 13px; font-weight: 700; border: none;
+    border-radius: 12px; cursor: pointer; transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    font-family: inherit; color: var(--text); white-space: nowrap;
   }
   .btn:active { transform: scale(0.96); }
   .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-
   .btn-primary {
-    background: linear-gradient(135deg, var(--accent) 0%, #6d28d9 100%);
-    color: #fff;
-    box-shadow: 0 8px 24px -6px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    background: linear-gradient(135deg, var(--accent) 0%, #6d28d9 100%); color: #fff;
+    box-shadow: 0 8px 24px -6px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.15);
   }
-  .btn-primary:hover:not(:disabled) {
-    box-shadow: 0 10px 28px -6px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    transform: translateY(-1px);
-  }
-
-  .btn-secondary {
-    background: var(--surface-2);
-    border: 1px solid var(--border-strong);
-    color: var(--text);
-  }
-  .btn-secondary:hover:not(:disabled) { background: rgba(255, 255, 255, 0.11); }
-
-  .btn-danger {
-    background: rgba(239, 68, 68, 0.12);
-    border: 1px solid rgba(239, 68, 68, 0.25);
-    color: #fca5a5;
-  }
-  .btn-danger:hover:not(:disabled) { background: rgba(239, 68, 68, 0.22); }
-
-  /* ============ Результат ============ */
+  .btn-secondary { background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text); }
+  .btn-danger { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.25); color: #fca5a5; }
   .result {
-    display: none;
-    flex-direction: column;
-    gap: 10px;
-    padding: 16px;
-    border-radius: 16px;
-    background: linear-gradient(135deg, rgba(139, 92, 246, 0.12), rgba(6, 182, 212, 0.08));
-    border: 1px solid rgba(139, 92, 246, 0.25);
-    box-shadow: 0 8px 32px -8px rgba(139, 92, 246, 0.3);
-    animation: slideDown 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    display: none; flex-direction: column; gap: 10px; padding: 16px; border-radius: 16px;
+    background: linear-gradient(135deg, rgba(139,92,246,0.12), rgba(6,182,212,0.08));
+    border: 1px solid rgba(139,92,246,0.25); box-shadow: 0 8px 32px -8px rgba(139,92,246,0.3);
+    animation: slideDown 0.35s cubic-bezier(0.16,1,0.3,1);
   }
   .result.show { display: flex; }
-  @keyframes slideDown {
-    from { opacity: 0; transform: translateY(-10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .result-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .result-label {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--accent);
-  }
+  @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+  .result-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .result-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
   .result-eval {
-    font-size: 15px;
-    font-weight: 800;
-    padding: 4px 10px;
-    border-radius: 8px;
-    background: rgba(6, 182, 212, 0.15);
-    color: var(--accent-2);
-    border: 1px solid rgba(6, 182, 212, 0.3);
-    font-variant-numeric: tabular-nums;
+    font-size: 15px; font-weight: 800; padding: 4px 10px; border-radius: 8px;
+    background: rgba(6,182,212,0.15); color: var(--accent-2);
+    border: 1px solid rgba(6,182,212,0.3); font-variant-numeric: tabular-nums;
   }
-  .result-eval.positive { background: rgba(34, 197, 94, 0.15); color: var(--green); border-color: rgba(34, 197, 94, 0.3); }
-  .result-eval.negative { background: rgba(239, 68, 68, 0.15); color: var(--red); border-color: rgba(239, 68, 68, 0.3); }
-
+  .result-eval.positive { background: rgba(34,197,94,0.15); color: var(--green); border-color: rgba(34,197,94,0.3); }
+  .result-eval.negative { background: rgba(239,68,68,0.15); color: var(--red); border-color: rgba(239,68,68,0.3); }
   .result-move {
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-size: 28px; font-weight: 800; letter-spacing: -0.02em;
     background: linear-gradient(135deg, #fff, #c4b5fd);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    font-variant-numeric: tabular-nums;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
   }
-  .result-move small {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text-dim);
-    -webkit-text-fill-color: var(--text-dim);
-    margin-left: 8px;
-  }
-
+  .result-move small { font-size: 14px; font-weight: 500; color: var(--text-dim); -webkit-text-fill-color: var(--text-dim); margin-left: 8px; }
   .result-pv {
-    font-size: 12px;
-    color: var(--text-dim);
-    font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
-    line-height: 1.6;
-    padding: 8px 10px;
-    background: rgba(0, 0, 0, 0.25);
-    border-radius: 8px;
-    word-break: break-word;
+    font-size: 12px; color: var(--text-dim); font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+    line-height: 1.6; padding: 8px 10px; background: rgba(0,0,0,0.25); border-radius: 8px; word-break: break-word;
   }
-  .result-meta {
-    font-size: 11px;
-    color: var(--text-mute);
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    font-variant-numeric: tabular-nums;
-  }
-
+  .result-meta { font-size: 11px; color: var(--text-mute); display: flex; gap: 12px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
   .apply-btn {
-    padding: 11px 16px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, rgba(34, 197, 94, 0.25), rgba(22, 163, 74, 0.15));
-    border: 1px solid rgba(34, 197, 94, 0.4);
-    color: var(--green);
-    font-weight: 700;
-    cursor: pointer;
-    font-size: 13px;
-    font-family: inherit;
-    transition: all 0.2s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
+    padding: 11px 16px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(34,197,94,0.25), rgba(22,163,74,0.15));
+    border: 1px solid rgba(34,197,94,0.4); color: var(--green); font-weight: 700;
+    cursor: pointer; font-size: 13px; font-family: inherit;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
   }
-  .apply-btn:hover {
-    background: linear-gradient(135deg, rgba(34, 197, 94, 0.35), rgba(22, 163, 74, 0.25));
-    transform: translateY(-1px);
-  }
-  .apply-btn:active { transform: scale(0.98); }
-
-  /* ============ История ============ */
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 14px 16px;
-  }
-  .card-title {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-mute);
-    margin-bottom: 10px;
-  }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; }
+  .card-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-mute); margin-bottom: 10px; }
   .history {
-    font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
-    font-size: 13px;
-    line-height: 1.9;
-    max-height: 130px;
-    overflow-y: auto;
-    color: var(--text);
+    font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace; font-size: 13px;
+    line-height: 1.9; max-height: 130px; overflow-y: auto; color: var(--text);
   }
-  .history::-webkit-scrollbar { width: 4px; }
-  .history::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
-  .history .mv {
-    display: inline-block;
-    margin-right: 12px;
-    white-space: nowrap;
-  }
-  .history .mv .n {
-    color: var(--accent);
-    font-weight: 700;
-    margin-right: 4px;
-  }
-  .history .empty {
-    color: var(--text-mute);
-    font-style: italic;
-    font-family: inherit;
-    font-size: 12px;
-  }
-
-  /* ============ Настройки ============ */
+  .history .mv { display: inline-block; margin-right: 12px; white-space: nowrap; }
+  .history .mv .n { color: var(--accent); font-weight: 700; margin-right: 4px; }
+  .history .empty { color: var(--text-mute); font-style: italic; font-family: inherit; font-size: 12px; }
   details { cursor: pointer; }
   details summary {
-    list-style: none;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text);
-    padding: 2px 0;
+    list-style: none; display: flex; align-items: center; justify-content: space-between;
+    font-size: 13px; font-weight: 700; color: var(--text); padding: 2px 0;
   }
   details summary::-webkit-details-marker { display: none; }
-  details summary::after {
-    content: '▾';
-    color: var(--text-dim);
-    transition: transform 0.2s ease;
-    font-size: 12px;
-  }
+  details summary::after { content: '▾'; color: var(--text-dim); transition: transform 0.2s ease; font-size: 12px; }
   details[open] summary::after { transform: rotate(180deg); }
-
-  .settings {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-top: 14px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
-  }
+  .settings { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
   .setting { display: flex; flex-direction: column; gap: 8px; }
-  .setting label {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-dim);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .setting .val {
-    color: var(--accent-2);
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    font-size: 12px;
-  }
-
-  input[type="range"] {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 100%;
-    height: 4px;
-    border-radius: 2px;
-    background: rgba(255, 255, 255, 0.1);
-    outline: none;
-  }
+  .setting label { font-size: 12px; font-weight: 600; color: var(--text-dim); display: flex; justify-content: space-between; align-items: center; }
+  .setting .val { color: var(--accent-2); font-weight: 800; font-size: 12px; font-variant-numeric: tabular-nums; }
+  input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.1); outline: none; }
   input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
+    -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%;
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    cursor: pointer;
-    box-shadow: 0 2px 8px var(--accent-glow);
-    transition: transform 0.15s ease;
+    cursor: pointer; box-shadow: 0 2px 8px var(--accent-glow);
   }
-  input[type="range"]::-webkit-slider-thumb:active { transform: scale(1.25); }
-  input[type="range"]::-moz-range-thumb {
-    width: 18px; height: 18px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    cursor: pointer; border: none;
-    box-shadow: 0 2px 8px var(--accent-glow);
-  }
-
-  select {
-    padding: 8px 12px;
-    font-size: 13px;
-    font-weight: 600;
-    border-radius: 10px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-2);
-    color: var(--text);
-    font-family: inherit;
-    cursor: pointer;
-    outline: none;
-  }
-  select:focus { border-color: var(--accent); }
-
-  /* ============ Диалог промоушена ============ */
+  select { padding: 8px 12px; font-size: 13px; font-weight: 600; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); font-family: inherit; outline: none; }
   .promo-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.75);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 100;
-    animation: fadeIn 0.2s ease;
+    position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: center; z-index: 100;
   }
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-  .promo-dialog {
-    background: linear-gradient(145deg, #1a1a2e, #0f0f1a);
-    border: 1px solid var(--border-strong);
-    border-radius: 20px;
-    padding: 24px;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    text-align: center;
-    animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  @keyframes popIn {
-    from { opacity: 0; transform: scale(0.9); }
-    to { opacity: 1; transform: scale(1); }
-  }
-  .promo-dialog h3 {
-    font-size: 14px;
-    font-weight: 700;
-    margin-bottom: 16px;
-    color: var(--text);
-    letter-spacing: 0.02em;
-  }
+  .promo-dialog { background: linear-gradient(145deg, #1a1a2e, #0f0f1a); border: 1px solid var(--border-strong); border-radius: 20px; padding: 24px; text-align: center; }
+  .promo-dialog h3 { font-size: 14px; font-weight: 700; margin-bottom: 16px; }
   .promo-options { display: flex; gap: 8px; }
   .promo-options button {
-    width: 56px;
-    height: 56px;
-    font-size: 36px;
-    border-radius: 12px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-2);
-    cursor: pointer;
-    transition: all 0.2s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-family: 'Segoe UI Symbol', sans-serif;
+    width: 56px; height: 56px; font-size: 32px; border-radius: 12px;
+    border: 1px solid var(--border-strong); background: var(--surface-2);
+    cursor: pointer; color: #fff; font-family: 'DejaVu Sans', sans-serif;
   }
-  .promo-options button:hover {
-    background: rgba(139, 92, 246, 0.25);
-    border-color: var(--accent);
-    transform: scale(1.08);
-    box-shadow: 0 4px 16px var(--accent-glow);
-  }
-
-  /* ============ Адаптив ============ */
   @media (max-width: 380px) {
     .app { padding: 14px 10px 30px; gap: 12px; }
-    .brand-icon { width: 32px; height: 32px; font-size: 18px; }
-    .brand-text h1 { font-size: 15px; }
     .actions { grid-template-columns: 1fr 1fr; }
     .actions .btn-danger { grid-column: 1 / -1; }
     .btn { padding: 12px 10px; font-size: 12px; }
@@ -686,10 +240,7 @@
 </style>
 </head>
 <body>
-
 <div class="app">
-
-  <!-- Header -->
   <header class="header">
     <div class="brand">
       <div class="brand-icon">♞</div>
@@ -701,22 +252,18 @@
     <div class="elo-badge">2800+ ELO</div>
   </header>
 
-  <!-- Доска -->
   <div class="board-shell">
     <div id="board" class="board"></div>
   </div>
 
-  <!-- Статус -->
   <div id="status" class="status">Готово. Твой ход — тапни фигуру.</div>
 
-  <!-- Кнопки -->
   <div class="actions">
     <button class="btn btn-primary" id="bestBtn">🎯 Лучший ход</button>
     <button class="btn btn-secondary" id="undoBtn">↶ Отменить</button>
     <button class="btn btn-danger" id="resetBtn">✕</button>
   </div>
 
-  <!-- Результат -->
   <div class="result" id="result">
     <div class="result-header">
       <span class="result-label">Лучший ход</span>
@@ -728,13 +275,11 @@
     <button class="apply-btn" id="applyBestBtn">→ Сделать этот ход</button>
   </div>
 
-  <!-- История -->
   <div class="card">
     <div class="card-title">История ходов</div>
     <div class="history" id="history"><span class="empty">Ходов ещё нет</span></div>
   </div>
 
-  <!-- Настройки -->
   <div class="card">
     <details>
       <summary>⚙️ Настройки движка</summary>
@@ -762,18 +307,386 @@
       </div>
     </details>
   </div>
-
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/chess.js@1.0.0-beta.6/chess.min.js"></script>
-
 <script>
+/* =========================================================
+   ВСТРОЕННАЯ ШАХМАТНАЯ ЛОГИКА (без CDN)
+   ========================================================= */
 const FILES = 'abcdefgh';
+
+// Правила ходов
+function initBoard() {
+  const b = Array.from({length: 8}, () => Array(8).fill(null));
+  const back = ['r','n','b','q','k','b','n','r'];
+  for (let c = 0; c < 8; c++) {
+    b[0][c] = { t: back[c], c: 'b' };
+    b[1][c] = { t: 'p', c: 'b' };
+    b[6][c] = { t: 'p', c: 'w' };
+    b[7][c] = { t: back[c], c: 'w' };
+  }
+  return b;
+}
+
+class Chess {
+  constructor() { this.reset(); }
+  reset() {
+    this.board = initBoard();
+    this.turn = 'w';
+    this.castling = { wK: true, wQ: true, bK: true, bQ: true };
+    this.ep = null;
+    this.halfmove = 0;
+    this.fullmove = 1;
+    this.history = [];
+    this.historyState = [];
+  }
+  clone() {
+    const c = new Chess();
+    c.board = this.board.map(r => r.map(p => p ? {...p} : null));
+    c.turn = this.turn;
+    c.castling = {...this.castling};
+    c.ep = this.ep ? {...this.ep} : null;
+    c.halfmove = this.halfmove;
+    c.fullmove = this.fullmove;
+    c.history = [...this.history];
+    c.historyState = this.historyState.map(s => s); // keep refs shallow
+    return c;
+  }
+  get(sq) {
+    const f = FILES.indexOf(sq[0]); const r = 8 - parseInt(sq[1]);
+    if (f < 0 || r < 0 || r > 7) return null;
+    return this.board[r][f];
+  }
+  set(sq, piece) {
+    const f = FILES.indexOf(sq[0]); const r = 8 - parseInt(sq[1]);
+    this.board[r][f] = piece;
+  }
+  // Генерация псевдолегальных ходов для фигуры
+  genMoves(from) {
+    const f0 = FILES.indexOf(from[0]), r0 = 8 - parseInt(from[1]);
+    const p = this.board[r0][f0];
+    if (!p) return [];
+    const moves = [];
+    const add = (toF, toR, opts = {}) => {
+      if (toF < 0 || toF > 7 || toR < 0 || toR > 7) return false;
+      const target = this.board[toR][toF];
+      if (target && target.c === p.c) return false;
+      const fromSq = FILES[f0] + (8 - r0);
+      const toSq = FILES[toF] + (8 - toR);
+      moves.push({
+        from: fromSq, to: toSq,
+        piece: p.t, color: p.c,
+        captured: target ? target.t : null,
+        promotion: opts.promotion || null,
+        flags: opts.flags || ''
+      });
+      return !target; // можно продолжать, если пусто
+    };
+    const dir = p.c === 'w' ? -1 : 1;
+    if (p.t === 'p') {
+      // ход вперёд
+      if (!this.board[r0 + dir]?.[f0]) {
+        if ((p.c === 'w' && r0 === 1) || (p.c === 'b' && r0 === 6)) {
+          for (const pr of ['q','r','b','n']) add(f0, r0 + dir, { promotion: pr });
+        } else if ((p.c === 'w' && r0 + dir === 0) || (p.c === 'b' && r0 + dir === 7)) {
+          for (const pr of ['q','r','b','n']) add(f0, r0 + dir, { promotion: pr });
+        } else {
+          add(f0, r0 + dir);
+        }
+        // двойной ход
+        const startRow = p.c === 'w' ? 6 : 1;
+        if (r0 === startRow && !this.board[r0 + 2*dir]?.[f0]) {
+          const toSq = FILES[f0] + (8 - (r0 + 2*dir));
+          const fromSq = FILES[f0] + (8 - r0);
+          moves.push({ from: fromSq, to: toSq, piece: 'p', color: p.c, captured: null, promotion: null, flags: 'b' });
+        }
+      }
+      // взятия
+      for (const df of [-1, 1]) {
+        const tf = f0 + df, tr = r0 + dir;
+        if (tf < 0 || tf > 7 || tr < 0 || tr > 7) continue;
+        const target = this.board[tr][tf];
+        if (target && target.c !== p.c) {
+          if ((p.c === 'w' && tr === 0) || (p.c === 'b' && tr === 7)) {
+            for (const pr of ['q','r','b','n']) add(tf, tr, { promotion: pr });
+          } else {
+            add(tf, tr);
+          }
+        }
+        // взятие на проходе
+        if (this.ep && this.ep.f === tf && this.ep.r === tr) {
+          const fromSq = FILES[f0] + (8 - r0);
+          const toSq = FILES[tf] + (8 - tr);
+          moves.push({ from: fromSq, to: toSq, piece: 'p', color: p.c, captured: 'p', promotion: null, flags: 'e' });
+        }
+      }
+    } else if (p.t === 'n') {
+      const jumps = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+      for (const [df, dr] of jumps) add(f0 + df, r0 + dr);
+    } else if (p.t === 'b' || p.t === 'r' || p.t === 'q') {
+      const dirs = [];
+      if (p.t === 'b' || p.t === 'q') dirs.push([-1,-1],[-1,1],[1,-1],[1,1]);
+      if (p.t === 'r' || p.t === 'q') dirs.push([-1,0],[1,0],[0,-1],[0,1]);
+      for (const [df, dr] of dirs) {
+        let f = f0 + df, r = r0 + dr;
+        while (f >= 0 && f < 8 && r >= 0 && r < 8) {
+          if (!add(f, r)) break;
+          f += df; r += dr;
+        }
+      }
+    } else if (p.t === 'k') {
+      for (const [df, dr] of [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]]) add(f0 + df, r0 + dr);
+      // рокировка
+      const homeRow = p.c === 'w' ? 7 : 0;
+      if (r0 === homeRow && f0 === 4 && !this.inCheck(p.c)) {
+        const kSide = p.c === 'w' ? this.castling.wK : this.castling.bK;
+        const qSide = p.c === 'w' ? this.castling.wQ : this.castling.bQ;
+        if (kSide && !this.board[homeRow][5] && !this.board[homeRow][6] && !this.attacked(homeRow, 5, p.c) && !this.attacked(homeRow, 6, p.c)) {
+          const fromSq = FILES[4] + (8 - homeRow);
+          const toSq = FILES[6] + (8 - homeRow);
+          moves.push({ from: fromSq, to: toSq, piece: 'k', color: p.c, captured: null, promotion: null, flags: 'k' });
+        }
+        if (qSide && !this.board[homeRow][3] && !this.board[homeRow][2] && !this.board[homeRow][1] && !this.attacked(homeRow, 3, p.c) && !this.attacked(homeRow, 2, p.c)) {
+          const fromSq = FILES[4] + (8 - homeRow);
+          const toSq = FILES[2] + (8 - homeRow);
+          moves.push({ from: fromSq, to: toSq, piece: 'k', color: p.c, captured: null, promotion: null, flags: 'q' });
+        }
+      }
+    }
+    return moves;
+  }
+  attacked(r, c, byColor) {
+    // проверяем, атакована ли клетка (r,c) фигурой цвета byColor
+    for (let rr = 0; rr < 8; rr++) for (let cc = 0; cc < 8; cc++) {
+      const p = this.board[rr][cc];
+      if (!p || p.c !== byColor) continue;
+      if (p.t === 'p') {
+        const dir = byColor === 'w' ? -1 : 1;
+        if (rr + dir === r && Math.abs(cc - c) === 1) return true;
+      } else if (p.t === 'n') {
+        if ((Math.abs(rr-r)===2 && Math.abs(cc-c)===1) || (Math.abs(rr-r)===1 && Math.abs(cc-c)===2)) return true;
+      } else if (p.t === 'k') {
+        if (Math.abs(rr-r) <= 1 && Math.abs(cc-c) <= 1) return true;
+      } else if (p.t === 'b' || p.t === 'r' || p.t === 'q') {
+        const dirs = [];
+        if (p.t === 'b' || p.t === 'q') dirs.push([-1,-1],[-1,1],[1,-1],[1,1]);
+        if (p.t === 'r' || p.t === 'q') dirs.push([-1,0],[1,0],[0,-1],[0,1]);
+        for (const [df, dr] of dirs) {
+          let f = cc + df, r2 = rr + dr;
+          while (f >= 0 && f < 8 && r2 >= 0 && r2 < 8) {
+            if (f === c && r2 === r) return true;
+            if (this.board[r2][f]) break;
+            f += df; r2 += dr;
+          }
+        }
+      }
+    }
+    return false;
+  }
+  inCheck(color) {
+    let kr = -1, kc = -1;
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+      const p = this.board[r][c];
+      if (p && p.t === 'k' && p.c === color) { kr = r; kc = c; }
+    }
+    if (kr < 0) return false;
+    return this.attacked(kr, kc, color === 'w' ? 'b' : 'w');
+  }
+  makeMove(move) {
+    // move: {from, to, promotion?}
+    const fromF = FILES.indexOf(move.from[0]), fromR = 8 - parseInt(move.from[1]);
+    const toF = FILES.indexOf(move.to[0]), toR = 8 - parseInt(move.to[1]);
+    const p = this.board[fromR][fromF];
+    if (!p) throw new Error('No piece');
+    // Проверка легальности через симуляцию
+    const save = {
+      board: this.board.map(r => r.map(x => x ? {...x} : null)),
+      turn: this.turn,
+      castling: {...this.castling},
+      ep: this.ep ? {...this.ep} : null,
+      halfmove: this.halfmove,
+      fullmove: this.fullmove
+    };
+    const isEnPassant = p.t === 'p' && this.ep && toF === this.ep.f && toR === this.ep.r;
+    const target = this.board[toR][toF];
+    // Взятие
+    if (target && target.c === p.c) { this.restore(save); throw new Error('Illegal capture'); }
+    if (isEnPassant) {
+      const capRow = p.c === 'w' ? toR + 1 : toR - 1;
+      this.board[capRow][toF] = null;
+    }
+    // Обновление halfmove/fullmove
+    if (p.t === 'p' || target) this.halfmove = 0; else this.halfmove++;
+    if (this.turn === 'b') this.fullmove++;
+    // Перемещение
+    this.board[fromR][fromF] = null;
+    let placed = p;
+    if (p.t === 'p' && (toR === 0 || toR === 7)) {
+      placed = { t: move.promotion || 'q', c: p.c };
+    }
+    this.board[toR][toF] = placed;
+    // Рокировка
+    if (p.t === 'k' && Math.abs(toF - fromF) === 2) {
+      const homeRow = p.c === 'w' ? 7 : 0;
+      if (toF === 6) {
+        this.board[homeRow][5] = this.board[homeRow][7];
+        this.board[homeRow][7] = null;
+      } else if (toF === 2) {
+        this.board[homeRow][3] = this.board[homeRow][0];
+        this.board[homeRow][0] = null;
+      }
+    }
+    // Обновление castling rights
+    if (p.t === 'k') {
+      if (p.c === 'w') { this.castling.wK = false; this.castling.wQ = false; }
+      else { this.castling.bK = false; this.castling.bQ = false; }
+    }
+    if (p.t === 'r') {
+      if (p.c === 'w') {
+        if (fromF === 0 && fromR === 7) this.castling.wQ = false;
+        if (fromF === 7 && fromR === 7) this.castling.wK = false;
+      } else {
+        if (fromF === 0 && fromR === 0) this.castling.bQ = false;
+        if (fromF === 7 && fromR === 0) this.castling.bK = false;
+      }
+    }
+    if (toF === 0 && toR === 7) this.castling.wQ = false;
+    if (toF === 7 && toR === 7) this.castling.wK = false;
+    if (toF === 0 && toR === 0) this.castling.bQ = false;
+    if (toF === 7 && toR === 0) this.castling.bK = false;
+
+    // En passant target
+    this.ep = null;
+    if (p.t === 'p' && Math.abs(toR - fromR) === 2) {
+      this.ep = { f: fromF, r: (toR + fromR) / 2 };
+    }
+    // Смена стороны
+    this.turn = this.turn === 'w' ? 'b' : 'w';
+    // Проверка шаха
+    const me = placed.c;
+    if (this.inCheck(me)) {
+      this.restore(save);
+      throw new Error('Leaves king in check');
+    }
+    this.historyState.push(save);
+    // SAN
+    const san = this.toSan(move, p, target, isEnPassant, save);
+    this.history.push(san);
+    return { san, from: move.from, to: move.to, piece: p.t, color: p.c, captured: target ? target.t : (isEnPassant ? 'p' : null) };
+  }
+  restore(save) {
+    this.board = save.board;
+    this.turn = save.turn;
+    this.castling = save.castling;
+    this.ep = save.ep;
+    this.halfmove = save.halfmove;
+    this.fullmove = save.fullmove;
+  }
+  toSan(move, piece, target, isEnPassant, save) {
+    const fromF = FILES.indexOf(move.from[0]);
+    const toF = FILES.indexOf(move.to[0]);
+    if (piece.t === 'k' && Math.abs(toF - fromF) === 2) return toF === 6 ? 'O-O' : 'O-O-O';
+    let san = '';
+    const pieceLetter = { p: '', n: 'N', b: 'B', r: 'R', q: 'Q', k: 'K' }[piece.t];
+    san += pieceLetter;
+    // disambiguation
+    if (piece.t !== 'p') {
+      let ambiguous = false;
+      for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+        if (r === 8 - parseInt(move.from[1]) && c === fromF) continue;
+        const p = this.board[r][c];
+        if (!p || p.c !== piece.c || p.t !== piece.t) continue;
+        const sq = FILES[c] + (8 - r);
+        const moves = this._genMovesForSan(sq);
+        if (moves.some(m => m.to === move.to)) ambiguous = true;
+      }
+      if (ambiguous) {
+        san += move.from[0];
+        const sameFile = false; // упрощение
+        if (!sameFile) {
+          // проверим по рангу
+          const rank = move.from[1];
+          // если есть другая фигура на той же файле — нужно указать ранг
+          let needRank = false;
+          for (let r = 0; r < 8; r++) {
+            if (r === 8 - parseInt(move.from[1])) continue;
+            const p = this.board[r][fromF];
+            if (!p || p.c !== piece.c || p.t !== piece.t) continue;
+            const sq = FILES[fromF] + (8 - r);
+            const moves = this._genMovesForSan(sq);
+            if (moves.some(m => m.to === move.to)) needRank = true;
+          }
+          if (needRank) san += move.from[1];
+        }
+      }
+    }
+    if (target) san += 'x';
+    else if (piece.t === 'p' && isEnPassant) san += 'x';
+    // для пешки при взятии — файл
+    if (piece.t === 'p' && (target || isEnPassant)) san = move.from[0] + 'x';
+    san += move.to;
+    if (move.promotion) san += '=' + move.promotion.toUpperCase();
+    // шах/мат
+    if (this.inCheck(this.turn)) {
+      san += '+';
+    }
+    return san;
+  }
+  _genMovesForSan(sq) {
+    // Возвращает псевдо-легальные ходы для фигуры на sq (для дизамбигуации)
+    const c = this.clone();
+    return c.genMoves(sq).filter(m => {
+      try {
+        const c2 = c.clone();
+        c2.makeMove({ from: m.from, to: m.to, promotion: m.promotion });
+        return true;
+      } catch { return false; }
+    });
+  }
+  isGameOver() {
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+      const p = this.board[r][c];
+      if (p && p.c === this.turn) {
+        const moves = this._genMovesForSan(FILES[c] + (8 - r));
+        if (moves.length > 0) return false;
+      }
+    }
+    return true;
+  }
+  fen() {
+    const rankStrs = [];
+    for (let r = 0; r < 8; r++) {
+      let empty = 0, s = '';
+      for (let c = 0; c < 8; c++) {
+        const p = this.board[r][c];
+        if (!p) empty++;
+        else {
+          if (empty) { s += empty; empty = 0; }
+          s += (p.c === 'w' ? p.t.toUpperCase() : p.t.toLowerCase());
+        }
+      }
+      if (empty) s += empty;
+      rankStrs.push(s);
+    }
+    let cast = '';
+    if (this.castling.wK) cast += 'K';
+    if (this.castling.wQ) cast += 'Q';
+    if (this.castling.bK) cast += 'k';
+    if (this.castling.bQ) cast += 'q';
+    if (!cast) cast = '-';
+    let ep = '-';
+    if (this.ep) ep = FILES[this.ep.f] + (8 - this.ep.r);
+    return `${rankStrs.join('/')} ${this.turn} ${cast} ${ep} ${this.halfmove} ${this.fullmove}`;
+  }
+}
+
+/* =========================================================
+   UI
+   ========================================================= */
 const PIECE = {
   K: '♔', Q: '♕', R: '♖', B: '♗', N: '♘', P: '♙',
   k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟'
 };
-const API = '';
 
 let game = new Chess();
 let history = [];
@@ -783,49 +696,32 @@ let lastMove = null;
 let lastHint = null;
 let side = 'white';
 
-/* ============ Рендер доски ============ */
 function renderBoard() {
   const el = document.getElementById('board');
   el.innerHTML = '';
-  const b = game.board();
   const flipped = side === 'black';
-
   for (let vr = 0; vr < 8; vr++) {
     for (let vc = 0; vc < 8; vc++) {
       const row = flipped ? 7 - vr : vr;
       const col = flipped ? 7 - vc : vc;
-      const p = b[row][col];
+      const p = game.board[row][col];
       const file = FILES[col];
       const rank = 8 - row;
       const sq = file + rank;
       const isLight = (row + col) % 2 === 0;
-
       const d = document.createElement('div');
       d.className = 'sq ' + (isLight ? 'light' : 'dark');
       d.dataset.sq = sq;
-
       if (p) {
-        const white = p.color === 'w';
+        const white = p.c === 'w';
         const span = document.createElement('span');
         span.className = 'piece';
-        span.textContent = PIECE[white ? p.type.toUpperCase() : p.type.toLowerCase()];
+        span.textContent = PIECE[white ? p.t.toUpperCase() : p.t.toLowerCase()];
         d.appendChild(span);
         d.classList.add(white ? 'white' : 'black');
       }
-
-      if (vc === 0) {
-        const r = document.createElement('span');
-        r.className = 'cr';
-        r.textContent = rank;
-        d.appendChild(r);
-      }
-      if (vr === 7) {
-        const f = document.createElement('span');
-        f.className = 'cf';
-        f.textContent = file;
-        d.appendChild(f);
-      }
-
+      if (vc === 0) { const r = document.createElement('span'); r.className = 'cr'; r.textContent = rank; d.appendChild(r); }
+      if (vr === 7) { const f = document.createElement('span'); f.className = 'cf'; f.textContent = file; d.appendChild(f); }
       if (lastMove) {
         if (lastMove.from === sq) d.classList.add('last-from');
         if (lastMove.to === sq) d.classList.add('last-to');
@@ -835,29 +731,21 @@ function renderBoard() {
         if (lastHint.to === sq) d.classList.add('hint-to');
       }
       if (selectedSq === sq) d.classList.add('selected');
-
       if (selectedSq) {
-        const mv = legalMoves.find(m => m.from === selectedSq && m.to === sq);
+        const mv = legalMoves.find(m => m.to === sq);
         if (mv) d.classList.add(mv.captured ? 'legal-capture' : 'legal');
       }
-
       d.addEventListener('click', () => onSquareClick(sq));
       el.appendChild(d);
     }
   }
 }
 
-/* ============ История ============ */
 function renderHistory() {
   const el = document.getElementById('history');
-  if (!history.length) {
-    el.innerHTML = '<span class="empty">Ходов ещё нет</span>';
-    return;
-  }
+  if (!history.length) { el.innerHTML = '<span class="empty">Ходов ещё нет</span>'; return; }
   el.innerHTML = history.map((san, i) => {
-    if (i % 2 === 0) {
-      return `<span class="mv"><span class="n">${Math.floor(i/2)+1}.</span>${san}</span>`;
-    }
+    if (i % 2 === 0) return `<span class="mv"><span class="n">${Math.floor(i/2)+1}.</span>${san}</span>`;
     return `<span class="mv">${san}</span>`;
   }).join('');
   el.scrollTop = el.scrollHeight;
@@ -869,64 +757,48 @@ function setStatus(msg, cls = '') {
   el.className = 'status ' + cls;
 }
 
-/* ============ Клик ============ */
 function onSquareClick(sq) {
   const p = game.get(sq);
-  if (p && p.color === game.turn()) {
+  if (p && p.c === game.turn) {
     selectedSq = sq;
-    legalMoves = game.moves({ square: sq, verbose: true });
+    legalMoves = game._genMovesForSan(sq);
     renderBoard();
     return;
   }
   if (selectedSq) {
     const mv = legalMoves.find(m => m.to === sq);
     if (mv) {
-      if (mv.promotion) showPromo(selectedSq, sq);
-      else makeMove({ from: selectedSq, to: sq });
+      if (mv.promotion && (sq[1] === '8' || sq[1] === '1')) showPromo(selectedSq, sq, mv);
+      else makeMove({ from: selectedSq, to: sq, promotion: mv.promotion });
       return;
     }
-    selectedSq = null;
-    legalMoves = [];
-    renderBoard();
+    selectedSq = null; legalMoves = []; renderBoard();
   }
 }
 
 function makeMove(m) {
   let mv = null;
-  try { mv = game.move(m); } catch (e) {}
-  if (!mv) {
-    setStatus('❌ Невозможный ход', 'err');
-    selectedSq = null;
-    legalMoves = [];
-    renderBoard();
-    return;
+  try { mv = game.makeMove(m); } catch (e) {
+    setStatus('❌ Невозможный ход: ' + e.message, 'err');
+    selectedSq = null; legalMoves = []; renderBoard(); return;
   }
   lastMove = { from: mv.from, to: mv.to };
   lastHint = null;
   history.push(mv.san);
-  selectedSq = null;
-  legalMoves = [];
-  renderBoard();
-  renderHistory();
-  clearResult();
+  selectedSq = null; legalMoves = [];
+  renderBoard(); renderHistory(); clearResult();
   setStatus('Ход сделан: ' + mv.san, 'ok');
 }
 
-/* ============ Промоушен ============ */
-function showPromo(from, to) {
+function showPromo(from, to, mv) {
   const ov = document.createElement('div');
   ov.className = 'promo-overlay';
-  const white = game.turn() === 'w';
-  ov.innerHTML = `
-    <div class="promo-dialog">
-      <h3>Выбери фигуру</h3>
-      <div class="promo-options">
-        <button data-p="q">${PIECE[white?'Q':'q']}</button>
-        <button data-p="r">${PIECE[white?'R':'r']}</button>
-        <button data-p="b">${PIECE[white?'B':'b']}</button>
-        <button data-p="n">${PIECE[white?'N':'n']}</button>
-      </div>
-    </div>`;
+  const white = game.turn === 'w';
+  ov.innerHTML = `<div class="promo-dialog"><h3>Выбери фигуру</h3><div class="promo-options">
+    <button data-p="q">${PIECE[white?'Q':'q']}</button>
+    <button data-p="r">${PIECE[white?'R':'r']}</button>
+    <button data-p="b">${PIECE[white?'B':'b']}</button>
+    <button data-p="n">${PIECE[white?'N':'n']}</button></div></div>`;
   ov.onclick = e => { if (e.target === ov) ov.remove(); };
   ov.querySelectorAll('button').forEach(btn => {
     btn.onclick = () => { makeMove({ from, to, promotion: btn.dataset.p }); ov.remove(); };
@@ -934,27 +806,20 @@ function showPromo(from, to) {
   document.body.appendChild(ov);
 }
 
-/* ============ Запрос к серверу ============ */
 async function requestBestMove() {
   if (game.isGameOver()) { setStatus('Игра окончена', ''); return; }
   const depth = +document.getElementById('depth').value;
   const movetime = +document.getElementById('movetime').value;
   const skill = +document.getElementById('skill').value;
-
   const btn = document.getElementById('bestBtn');
   btn.disabled = true;
   setStatus('⏳ Думаю...', 'thinking');
-
   try {
-    const res = await fetch(API + '/best-move', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+    const res = await fetch('/best-move', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ fen: game.fen(), depth, movetime_ms: movetime, skill })
     });
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({ detail: res.statusText }));
-      throw new Error(err.detail || 'HTTP ' + res.status);
-    }
+    if (!res.ok) { const err = await res.json().catch(() => ({ detail: res.statusText })); throw new Error(err.detail || 'HTTP ' + res.status); }
     const data = await res.json();
     showResult(data);
     if (data.best_move_uci && data.best_move_uci.length >= 4) {
@@ -964,16 +829,12 @@ async function requestBestMove() {
     setStatus('✅ ' + data.best_move_san, 'ok');
   } catch (e) {
     setStatus('❌ ' + e.message, 'err');
-  } finally {
-    btn.disabled = false;
-  }
+  } finally { btn.disabled = false; }
 }
 
 function showResult(d) {
   document.getElementById('result').classList.add('show');
-  document.getElementById('resMove').innerHTML =
-    `${d.best_move_san}<small>${d.best_move_uci}</small>`;
-
+  document.getElementById('resMove').innerHTML = `${d.best_move_san}<small>${d.best_move_uci}</small>`;
   const ev = document.getElementById('resEval');
   if (d.eval_mate !== null && d.eval_mate !== undefined) {
     ev.textContent = (d.eval_mate > 0 ? '+M' : '-M') + Math.abs(d.eval_mate);
@@ -982,11 +843,7 @@ function showResult(d) {
     const v = d.eval_cp / 100;
     ev.textContent = (v > 0 ? '+' : '') + v.toFixed(2);
     ev.className = 'result-eval ' + (v > 0 ? 'positive' : v < 0 ? 'negative' : '');
-  } else {
-    ev.textContent = '—';
-    ev.className = 'result-eval';
-  }
-
+  } else { ev.textContent = '—'; ev.className = 'result-eval'; }
   document.getElementById('resPv').textContent = (d.pv || []).join(' ') || '—';
   const meta = [`глубина ${d.depth}`];
   if (d.nodes) meta.push(`${d.nodes.toLocaleString()} узлов`);
@@ -996,57 +853,37 @@ function showResult(d) {
 
 function clearResult() { document.getElementById('result').classList.remove('show'); }
 
-/* ============ Кнопки ============ */
 document.getElementById('bestBtn').onclick = requestBestMove;
-
 document.getElementById('applyBestBtn').onclick = () => {
   if (!lastHint) return;
-  makeMove({ from: lastHint.from, to: lastHint.to });
+  makeMove({ from: lastHint.from, to: lastHint.to, promotion: 'q' });
 };
-
 document.getElementById('undoBtn').onclick = () => {
-  if (!game.history().length) return;
-  game.undo();
+  if (!game.historyState.length) return;
+  const save = game.historyState.pop();
+  game.restore(save);
   history.pop();
-  lastMove = null;
-  lastHint = null;
-  selectedSq = null;
-  legalMoves = [];
-  renderBoard();
-  renderHistory();
-  clearResult();
+  lastMove = null; lastHint = null; selectedSq = null; legalMoves = [];
+  renderBoard(); renderHistory(); clearResult();
   setStatus('Ход отменён', '');
 };
-
 document.getElementById('resetBtn').onclick = () => {
   game = new Chess();
-  history = [];
-  lastMove = null;
-  lastHint = null;
-  selectedSq = null;
-  legalMoves = [];
-  renderBoard();
-  renderHistory();
-  clearResult();
+  history = []; lastMove = null; lastHint = null; selectedSq = null; legalMoves = [];
+  renderBoard(); renderHistory(); clearResult();
   setStatus('Новая партия. Твой ход.', '');
 };
-
-/* ============ Настройки ============ */
 ['depth', 'movetime', 'skill'].forEach(id => {
   const el = document.getElementById(id);
   const val = document.getElementById(id + 'Val');
   el.oninput = () => val.textContent = el.value;
 });
+document.getElementById('side').onchange = e => { side = e.target.value; renderBoard(); };
 
-document.getElementById('side').onchange = e => {
-  side = e.target.value;
-  renderBoard();
-};
-
-/* ============ Старт ============ */
 renderBoard();
 renderHistory();
 setStatus('Готово. Твой ход — тапни фигуру.', '');
 </script>
 </body>
 </html>
+
