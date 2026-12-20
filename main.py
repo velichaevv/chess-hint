@@ -71,14 +71,6 @@ class BestMoveResponse(BaseModel):
     time_ms: Optional[int] = None
 
 
-def _score_to_eval(score: chess.engine.PovScore) -> tuple[Optional[int], Optional[int]]:
-    """Возвращает (cp, mate) с точки зрения стороны, чей ход."""
-    if score.is_mate():
-        return None, score.mate()
-    cp = score.score()
-    return cp, None
-
-
 @app.get("/health")
 async def health():
     return {
@@ -112,11 +104,6 @@ async def best_move(req: BestMoveRequest):
             limit = chess.engine.Limit(time=movetime_ms / 1000.0, depth=depth)
             if skill is not None:
                 _engine.configure({"Skill Level": skill})
-
-            with await asyncio.to_thread(
-                _engine.analyse, board, limit
-            ) as info:
-                pass  # not needed, sync call below
 
             info = await asyncio.to_thread(_engine.analyse, board, limit)
 
